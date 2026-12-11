@@ -1,4 +1,4 @@
-anystore[putfs,http]>=1.5.4
+anystore[putfs,http]>=1.7.0
 banal>=1.1.2
 fakeredis>=2.22.0
 sqlalchemy==2.0.4

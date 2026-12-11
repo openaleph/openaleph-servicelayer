@@ -118,16 +118,15 @@ class AnystoreArchive(VirtualArchive):
         file_name: str | None = None,
         mime_type: str | None = None,
         expire: datetime | None = None,
-        ignore_missing: bool = False,
+        lakehouse: bool = False,
     ) -> str | None:
         """Generate a signed URL via the underlying fsspec backend (s3, gcs,
         azure, ...). Returns ``None`` if the backend does not implement signing
-        (e.g. local file, memory, http) or if the file is missing (unless that's
-        ignored)
+        (e.g. local file, memory, http) or if the file is missing (unless for
+        the new lakehouse convention)
         """
-        if ignore_missing:
-            # assume the new lakehouse convention
-            key = f"{path_prefix(content_hash)}/blob"
+        if lakehouse:
+            key = f"archive/{path_prefix(content_hash)}/blob"
         else:
             key = self._locate_key(content_hash)
             if key is None:
